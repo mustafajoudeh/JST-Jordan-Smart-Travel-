@@ -25,7 +25,9 @@ return new class extends Migration {
             $table->string('source_url', 500)->nullable();
             $table->date('last_verified_at')->nullable();
             $table->string('status', 10)->default('draft');
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('created_by')
+                ->constrained('users')
+                ->restrictOnDelete();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();
 

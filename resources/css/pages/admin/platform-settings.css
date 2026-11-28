@@ -1,0 +1,533 @@
+.platform-settings-page {
+    display: grid;
+    min-width: 0;
+    gap: 1.1rem;
+}
+.platform-settings-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+.platform-settings-heading h1 {
+    margin: 0;
+    color: var(--jst-ink);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+.platform-settings-heading .button {
+    min-height: 2.8rem;
+    flex: 0 0 auto;
+    padding-inline: 1rem;
+}
+.platform-settings-heading .button span {
+    font-size: 1.15rem;
+    line-height: 0;
+}
+.platform-settings-eyebrow {
+    margin: 0 0 0.22rem;
+    color: var(--jst-sage);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.platform-settings-intro {
+    margin: 0.35rem 0 0;
+    color: var(--jst-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+.platform-settings-toolbar {
+    display: flex;
+    gap: 0.65rem;
+}
+.platform-settings-search {
+    max-width: 32rem;
+    flex: 1;
+}
+.platform-settings-search input,
+.platform-settings-filter select {
+    min-height: 2.8rem;
+    font-size: 0.82rem;
+}
+.platform-settings-filter {
+    width: min(15rem, 34%);
+}
+.platform-settings-feedback {
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.55rem;
+    font-size: 0.8rem;
+}
+.platform-settings-feedback.is-success {
+    color: #405d24;
+    background: #f0f5e8;
+}
+.platform-settings-feedback.is-error {
+    color: #8a3934;
+    background: #fff0ee;
+}
+.platform-settings-table-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--jst-line);
+    border-radius: 0.85rem;
+    background: white;
+    box-shadow: var(--jst-shadow-card);
+}
+.platform-settings-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.platform-settings-table {
+    width: 100%;
+    min-width: 60rem;
+    border-collapse: collapse;
+    color: var(--jst-ink-soft);
+    font-size: 0.77rem;
+    text-align: left;
+}
+.platform-settings-table th {
+    height: 3.1rem;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--jst-line);
+    color: #78898d;
+    background: #fbfcfc;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.platform-settings-table th:first-child,
+.platform-settings-table td:first-child {
+    padding-left: 1rem;
+}
+.platform-settings-table th:last-child,
+.platform-settings-table td:last-child {
+    text-align: right;
+    padding-right: 0.85rem;
+}
+.platform-settings-table td {
+    height: 4rem;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid #edf0f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.platform-settings-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.platform-settings-table tbody tr:hover {
+    background: #f9fbfb;
+}
+.platform-settings-name-cell {
+    display: grid;
+    max-width: 17rem;
+    gap: 0.12rem;
+    white-space: normal;
+}
+.platform-settings-name-cell strong {
+    color: var(--jst-ink);
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+.platform-settings-name-cell span {
+    overflow: hidden;
+    color: #819094;
+    font-size: 0.71rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.platform-settings-group,
+.platform-settings-type,
+.platform-settings-scope {
+    display: inline-flex;
+    min-height: 1.55rem;
+    align-items: center;
+    padding: 0.35rem 0.58rem;
+    border-radius: 999px;
+    color: #51666c;
+    background: #f0f3f3;
+    font-size: 0.67rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.platform-settings-type {
+    text-transform: capitalize;
+    color: #617177;
+    background: #f6f7f7;
+}
+.platform-settings-scope.is-protected {
+    color: #315a65;
+    background: #e9f2f3;
+}
+.platform-settings-scope.is-custom {
+    color: #66787d;
+    background: #f1f4f4;
+}
+.platform-settings-value {
+    display: block;
+    max-width: 14rem;
+    overflow: hidden;
+    color: #596c72;
+    text-overflow: ellipsis;
+}
+.platform-settings-value.is-hidden {
+    color: #7d6660;
+    font-style: italic;
+}
+.platform-settings-row-actions {
+    display: inline-flex;
+    gap: 0.2rem;
+}
+.platform-settings-row-actions button {
+    padding: 0.4rem 0.45rem;
+    border: 0;
+    border-radius: 0.45rem;
+    color: var(--jst-teal);
+    background: transparent;
+    font-size: 0.71rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.platform-settings-row-actions button:hover {
+    background: #edf4f4;
+}
+.platform-settings-row-actions button:last-child {
+    color: var(--jst-danger);
+}
+.platform-settings-row-actions button:disabled {
+    color: #adb8ba;
+    cursor: not-allowed;
+}
+.platform-settings-state {
+    display: flex;
+    min-height: 13rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    color: var(--jst-muted);
+    font-size: 0.83rem;
+}
+.platform-settings-state.is-error {
+    color: var(--jst-danger);
+}
+.platform-settings-state .button {
+    min-height: 2.3rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+}
+.platform-settings-spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #c8d5d6;
+    border-top-color: var(--jst-teal);
+    border-radius: 50%;
+    animation: platform-settings-spin 0.75s linear infinite;
+}
+.platform-settings-pagination {
+    display: flex;
+    min-height: 3.8rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid #edf0f0;
+    color: var(--jst-muted);
+    font-size: 0.75rem;
+}
+.platform-settings-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.platform-settings-pagination .button {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.74rem;
+}
+.platform-settings-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.platform-settings-dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--jst-line);
+    border-radius: 1rem;
+    color: var(--jst-ink);
+    background: white;
+    box-shadow: 0 28px 90px rgba(8, 26, 32, 0.24);
+}
+.platform-settings-dialog::backdrop {
+    background: rgba(7, 20, 24, 0.52);
+    backdrop-filter: blur(3px);
+}
+.platform-settings-dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem 1rem;
+    border-bottom: 1px solid #edf0f0;
+    background: white;
+}
+.platform-settings-dialog-head p {
+    margin: 0 0 0.25rem;
+    color: var(--jst-sage);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.platform-settings-dialog-head h2 {
+    max-width: 30rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.12rem;
+    line-height: 1.35;
+}
+.platform-settings-close {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #62757a;
+    background: transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.platform-settings-close:hover {
+    background: #f0f4f4;
+}
+.platform-settings-dialog-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem 1.25rem;
+}
+.platform-settings-field {
+    display: grid;
+    min-width: 0;
+    gap: 0.35rem;
+}
+.platform-settings-field label,
+.platform-settings-name-readonly > span {
+    color: #41565c;
+    font-size: 0.77rem;
+    font-weight: 650;
+}
+.platform-settings-field label span {
+    color: #829094;
+    font-weight: 400;
+}
+.platform-settings-field .text-input {
+    min-height: 2.8rem;
+    font-size: 0.84rem;
+}
+.platform-settings-field textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+.platform-settings-field-error {
+    min-height: 0;
+    margin: 0;
+    color: var(--jst-danger);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+.platform-settings-field-error:empty {
+    display: none;
+}
+.platform-settings-field [aria-invalid="true"] {
+    border-color: var(--jst-danger);
+}
+.platform-settings-field-hint {
+    margin: 0;
+    color: #7b8b8f;
+    font-size: 0.71rem;
+    line-height: 1.45;
+}
+.platform-settings-name-readonly {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #e6eded;
+    border-radius: 0.6rem;
+    background: #f8fafa;
+}
+.platform-settings-name-readonly strong {
+    color: var(--jst-ink);
+    font-size: 0.86rem;
+}
+.platform-settings-name-readonly small {
+    color: var(--jst-muted);
+    font-size: 0.7rem;
+}
+.platform-settings-form-message {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    color: #873a34;
+    background: #fff0ee;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+.platform-settings-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    padding: 0.8rem 1.3rem 0.95rem;
+    border-top: 1px solid #edf0f0;
+    background: white;
+}
+.platform-settings-dialog-actions .button {
+    min-height: 2.55rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.79rem;
+}
+.platform-settings-dialog--details {
+    width: min(42rem, calc(100vw - 2rem));
+}
+.platform-settings-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+}
+.platform-settings-details-grid > div {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid #e9eeee;
+    border-radius: 0.6rem;
+    background: #fbfcfc;
+}
+.platform-settings-details-grid dt {
+    color: #7a898d;
+    font-size: 0.67rem;
+    font-weight: 600;
+}
+.platform-settings-details-grid dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #31484f;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.platform-settings-details-grid .platform-settings-detail-wide {
+    grid-column: 1/-1;
+}
+.platform-settings-details-grid .platform-settings-detail-wide dd {
+    font-weight: 400;
+    line-height: 1.55;
+}
+.platform-settings-sensitive-note {
+    margin: 0;
+    color: #7d6660;
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+.platform-settings-page .button--danger {
+    color: white;
+    background: var(--jst-danger);
+}
+.platform-settings-page .button--danger:hover:not(:disabled) {
+    background: #8f3934;
+}
+@keyframes platform-settings-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.platform-settings-table th button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+.platform-settings-table th button:hover {
+    color: var(--jst-teal);
+}
+.platform-settings-table th button span {
+    font-size: 0.85rem;
+}
+@media (max-width: 760px) {
+    .platform-settings-heading {
+        align-items: flex-start;
+    }
+    .platform-settings-toolbar {
+        flex-wrap: wrap;
+    }
+    .platform-settings-search {
+        max-width: none;
+        flex-basis: 100%;
+    }
+    .platform-settings-filter {
+        width: auto;
+        min-width: 10rem;
+        flex: 1;
+    }
+}
+@media (max-width: 520px) {
+    .platform-settings-heading {
+        display: grid;
+        gap: 0.8rem;
+    }
+    .platform-settings-heading .button {
+        justify-self: start;
+    }
+    .platform-settings-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 0.7rem;
+    }
+    .platform-settings-pagination > div {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .platform-settings-dialog {
+        width: calc(100vw - 1rem);
+        max-height: calc(100dvh - 1rem);
+        border-radius: 0.8rem;
+    }
+    .platform-settings-dialog-head,
+    .platform-settings-dialog-body,
+    .platform-settings-dialog-actions {
+        padding-inline: 1rem;
+    }
+    .platform-settings-details-grid {
+        grid-template-columns: 1fr;
+    }
+    .platform-settings-details-grid .platform-settings-detail-wide {
+        grid-column: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .platform-settings-spinner {
+        animation-duration: 0.01ms;
+    }
+}

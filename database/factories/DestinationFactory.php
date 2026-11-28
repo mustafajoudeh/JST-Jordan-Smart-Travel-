@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Category;
 use App\Models\Destination;
 use App\Models\Governorate;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<Destination> */
@@ -18,10 +19,15 @@ class DestinationFactory extends Factory
             'governorate_id' => Governorate::factory()->state(['name' => 'Amman']),
             'category_id' => Category::factory()->tourism(),
             'name' => fake()->randomElement([
-                'Amman Citadel', 'Roman Theatre', 'Rainbow Street', 'Jordan Museum',
-                'Darat al Funun', 'Jabal Al-Weibdeh', 'King Abdullah I Mosque',
+                'Amman Citadel',
+                'Roman Theatre',
+                'Rainbow Street',
+                'Jordan Museum',
+                'Darat al Funun',
+                'Jabal Al-Weibdeh',
+                'King Abdullah I Mosque',
                 'Royal Automobile Museum',
-            ]).' demo visit '.fake()->unique()->numberBetween(1, 99999),
+            ]) . ' demo visit ' . fake()->unique()->numberBetween(1, 99999),
             'description' => 'A Jordan tourism destination awaiting editorial review.',
             'latitude' => fake()->randomFloat(6, 31.85, 32.05),
             'longitude' => fake()->randomFloat(6, 35.80, 36.05),
@@ -34,7 +40,7 @@ class DestinationFactory extends Factory
             'source_url' => null,
             'last_verified_at' => null,
             'status' => 'draft',
-            'created_by' => null,
+            'created_by' => User::factory(),
         ];
     }
 
@@ -63,6 +69,13 @@ class DestinationFactory extends Factory
             'source_type' => 'official',
             'source_url' => $sourceUrl,
             'last_verified_at' => now()->toDateString(),
+        ]);
+    }
+
+    public function createdBy(User $user): static
+    {
+        return $this->state([
+            'created_by' => $user->id,
         ]);
     }
 }

@@ -4,15 +4,42 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Http\Resources\UserResource;
+use App\Http\Requests\Admin\AdminUserListRequest;
+use App\Http\Requests\Admin\UpdateUserStatusRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(AdminUserListRequest $request): AnonymousResourceCollection
     {
-        $users = User::latest()->paginate(10);
-        return UserResource::collection($users);
+        $filters = $request->validated();
+        $query = User::query();
+
+        $search = trim($filters['search'] ?? '');
+        if ($search !== '') {
+            foreach (preg_split('/\s+/', $search) as $term) {
+                $query->where(fn ($builder) => $builder
+                    ->where('first_name', 'like', "%{$term}%")
+                    ->orWhere('last_name', 'like', "%{$term}%")
+                    ->orWhere('email', 'like', "%{$term}%"));
+            }
+        }
+
+        if (($filters['role'] ?? 'all') !== 'all') {
+            $query->where('role', $filters['role']);
+        }
+
+        if (($filters['status'] ?? 'all') !== 'all') {
+            $query->where('is_active', $filters['status'] === 'active');
+        }
+
+        return UserResource::collection(
+            $query->orderByDesc('created_at')
+                ->paginate($filters['per_page'] ?? 10)
+                ->withQueryString()
+        );
     }
 
     public function store(Request $request)
@@ -45,5 +72,13 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         return new UserResource($user);
+    }
+
+    public function updateStatus(UpdateUserStatusRequest $request, User $user): UserResource
+    {
+        $user->is_active = $request->validated('is_active');
+        $user->save();
+
+        return new UserResource($user->refresh());
     }
 }

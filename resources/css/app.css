@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./pages/home.css";
-@import "./pages/management.css";
 
 @source "../**/*.blade.php";
 @source "../**/*.js";
@@ -84,8 +83,7 @@
         text-rendering: optimizeLegibility;
     }
 
-    body[data-page="admin-dashboard"],
-    body[data-page="admin-management"] {
+    body[data-page="admin-dashboard"] {
         min-width: 0;
     }
 

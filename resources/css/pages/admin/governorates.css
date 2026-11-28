@@ -1,0 +1,554 @@
+.governorates-page {
+    display: grid;
+    min-width: 0;
+    gap: 1.1rem;
+}
+.governorates-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+.governorates-heading h1 {
+    margin: 0;
+    color: var(--jst-ink);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+.governorates-heading .button {
+    min-height: 2.8rem;
+    flex: 0 0 auto;
+    padding-inline: 1rem;
+}
+.governorates-heading .button span {
+    font-size: 1.15rem;
+    line-height: 0;
+}
+.governorates-eyebrow {
+    margin: 0 0 0.22rem;
+    color: var(--jst-sage);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.governorates-intro {
+    margin: 0.35rem 0 0;
+    color: var(--jst-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+.governorates-toolbar {
+    display: flex;
+    gap: 0.65rem;
+}
+.governorates-search {
+    max-width: 32rem;
+    flex: 1;
+}
+.governorates-search input,
+.governorates-filter select {
+    min-height: 2.8rem;
+    font-size: 0.82rem;
+}
+.governorates-filter {
+    width: min(13rem, 32%);
+}
+.governorates-feedback {
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.55rem;
+    font-size: 0.8rem;
+}
+.governorates-feedback.is-success {
+    color: #405d24;
+    background: #f0f5e8;
+}
+.governorates-feedback.is-error {
+    color: #8a3934;
+    background: #fff0ee;
+}
+.governorates-table-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--jst-line);
+    border-radius: 0.85rem;
+    background: white;
+    box-shadow: var(--jst-shadow-card);
+}
+.governorates-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.governorates-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--jst-ink-soft);
+    font-size: 0.79rem;
+    text-align: left;
+}
+.governorates-table th {
+    height: 3.1rem;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--jst-line);
+    color: #78898d;
+    background: #fbfcfc;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.governorates-table th:first-child,
+.governorates-table td:first-child {
+    padding-left: 1.1rem;
+}
+.governorates-table th:last-child,
+.governorates-table td:last-child {
+    text-align: right;
+    padding-right: 1rem;
+}
+.governorates-table td {
+    height: 4rem;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid #edf0f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.governorates-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.governorates-table tbody tr:hover {
+    background: #f9fbfb;
+}
+.governorates-name-cell {
+    display: grid;
+    max-width: 22rem;
+    gap: 0.12rem;
+    white-space: normal;
+}
+.governorates-name-cell strong {
+    color: var(--jst-ink);
+    font-size: 0.84rem;
+    line-height: 1.35;
+}
+.governorates-name-cell span {
+    overflow: hidden;
+    color: #819094;
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.governorates-status {
+    display: inline-flex;
+    min-height: 1.55rem;
+    align-items: center;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+.governorates-status.is-active {
+    color: #43621f;
+    background: #edf4e4;
+}
+.governorates-status.is-inactive {
+    color: #68767a;
+    background: #eef1f1;
+}
+.governorates-row-actions {
+    display: inline-flex;
+    gap: 0.25rem;
+}
+.governorates-row-actions button {
+    padding: 0.4rem 0.48rem;
+    border: 0;
+    border-radius: 0.45rem;
+    color: var(--jst-teal);
+    background: transparent;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.governorates-row-actions button:hover {
+    background: #edf4f4;
+}
+.governorates-row-actions button:last-child {
+    color: var(--jst-danger);
+}
+.governorates-state {
+    display: flex;
+    min-height: 13rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    color: var(--jst-muted);
+    font-size: 0.83rem;
+}
+.governorates-state.is-error {
+    color: var(--jst-danger);
+}
+.governorates-state .button {
+    min-height: 2.3rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+}
+.governorates-spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #c8d5d6;
+    border-top-color: var(--jst-teal);
+    border-radius: 50%;
+    animation: governorates-spin 0.75s linear infinite;
+}
+.governorates-state.is-error .governorates-spinner {
+    display: none;
+}
+.governorates-pagination {
+    display: flex;
+    min-height: 3.8rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid #edf0f0;
+    color: var(--jst-muted);
+    font-size: 0.75rem;
+}
+.governorates-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.governorates-pagination .button {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.74rem;
+}
+.governorates-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.governorates-dialog {
+    width: min(38rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--jst-line);
+    border-radius: 1rem;
+    color: var(--jst-ink);
+    background: white;
+    box-shadow: 0 28px 90px rgba(8, 26, 32, 0.24);
+}
+.governorates-dialog::backdrop {
+    background: rgba(7, 20, 24, 0.52);
+    backdrop-filter: blur(3px);
+}
+.governorates-dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem 1rem;
+    border-bottom: 1px solid #edf0f0;
+    background: white;
+}
+.governorates-dialog-head p {
+    margin: 0 0 0.25rem;
+    color: var(--jst-sage);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.governorates-dialog-head h2 {
+    max-width: 30rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.12rem;
+    line-height: 1.35;
+}
+.governorates-close {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #62757a;
+    background: transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.governorates-close:hover {
+    background: #f0f4f4;
+}
+.governorates-dialog-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem 1.25rem;
+}
+.governorates-field {
+    display: grid;
+    gap: 0.35rem;
+}
+.governorates-field label {
+    color: #41565c;
+    font-size: 0.77rem;
+    font-weight: 650;
+}
+.governorates-field label span {
+    color: #829094;
+    font-weight: 400;
+}
+.governorates-field .text-input {
+    min-height: 2.8rem;
+    font-size: 0.84rem;
+}
+.governorates-field textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+.governorates-field-error {
+    min-height: 0;
+    margin: 0;
+    color: var(--jst-danger);
+    font-size: 0.72rem;
+}
+.governorates-field-error:empty {
+    display: none;
+}
+.governorates-field [aria-invalid="true"] {
+    border-color: var(--jst-danger);
+}
+.governorates-toggle {
+    position: relative;
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--jst-line);
+    border-radius: 0.65rem;
+    cursor: pointer;
+}
+.governorates-toggle > span:first-child {
+    display: grid;
+    gap: 0.1rem;
+}
+.governorates-toggle strong {
+    font-size: 0.78rem;
+}
+.governorates-toggle small {
+    color: var(--jst-muted);
+    font-size: 0.7rem;
+}
+.governorates-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.governorates-toggle > span:last-child {
+    position: relative;
+    width: 2.4rem;
+    height: 1.3rem;
+    border-radius: 999px;
+    background: #c7d1d3;
+}
+.governorates-toggle > span:last-child::after {
+    position: absolute;
+    top: 0.16rem;
+    left: 0.16rem;
+    width: 0.98rem;
+    height: 0.98rem;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 3px #0003;
+    content: "";
+    transition: transform 0.15s;
+}
+.governorates-toggle input:checked + span:last-child {
+    background: var(--jst-sage);
+}
+.governorates-toggle input:checked + span:last-child::after {
+    transform: translateX(1.1rem);
+}
+.governorates-toggle input:focus-visible + span:last-child {
+    outline: 3px solid var(--jst-gold);
+    outline-offset: 3px;
+}
+.governorates-form-message {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    color: #873a34;
+    background: #fff0ee;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+.governorates-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    padding: 0.8rem 1.3rem 0.95rem;
+    border-top: 1px solid #edf0f0;
+    background: white;
+}
+.governorates-dialog-actions .button {
+    min-height: 2.55rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.79rem;
+}
+.governorates-dialog--details {
+    width: min(42rem, calc(100vw - 2rem));
+}
+.governorates-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+}
+.governorates-details-grid > div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid #e9eeee;
+    border-radius: 0.6rem;
+    background: #fbfcfc;
+}
+.governorates-details-grid dt {
+    color: #7a898d;
+    font-size: 0.67rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.governorates-details-grid dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #31484f;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.governorates-details-grid .governorates-detail-wide {
+    grid-column: 1/-1;
+}
+.governorates-details-grid .governorates-detail-wide dd {
+    font-weight: 400;
+    line-height: 1.55;
+}
+.governorates-related h3 {
+    margin: 0 0 0.45rem;
+    color: #53676c;
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.governorates-related > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+.governorates-related span {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.6rem;
+    border-radius: 0.55rem;
+    background: #f4f7f7;
+    color: var(--jst-muted);
+    font-size: 0.69rem;
+}
+.governorates-related strong {
+    color: var(--jst-ink);
+    font-size: 0.95rem;
+}
+.governorates-page .button--danger {
+    color: white;
+    background: var(--jst-danger);
+}
+.governorates-page .button--danger:hover:not(:disabled) {
+    background: #8f3934;
+}
+@keyframes governorates-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (max-width: 700px) {
+    .governorates-heading {
+        align-items: flex-start;
+    }
+    .governorates-toolbar {
+        flex-wrap: wrap;
+    }
+    .governorates-search {
+        max-width: none;
+        flex-basis: 100%;
+    }
+    .governorates-filter {
+        width: auto;
+        min-width: 10rem;
+        flex: 1;
+    }
+    .governorates-table th,
+    .governorates-table td {
+        padding-inline: 0.6rem;
+    }
+    .governorates-table th:first-child,
+    .governorates-table td:first-child {
+        padding-left: 0.8rem;
+    }
+}
+@media (max-width: 520px) {
+    .governorates-heading {
+        display: grid;
+        gap: 0.8rem;
+    }
+    .governorates-heading .button {
+        justify-self: start;
+    }
+    .governorates-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 0.7rem;
+    }
+    .governorates-pagination > div {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .governorates-dialog {
+        width: calc(100vw - 1rem);
+        max-height: calc(100dvh - 1rem);
+        border-radius: 0.8rem;
+    }
+    .governorates-dialog-head,
+    .governorates-dialog-body,
+    .governorates-dialog-actions {
+        padding-inline: 1rem;
+    }
+    .governorates-related > div {
+        grid-template-columns: 1fr;
+    }
+    .governorates-details-grid {
+        grid-template-columns: 1fr;
+    }
+    .governorates-details-grid .governorates-detail-wide {
+        grid-column: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .governorates-spinner {
+        animation-duration: 0.01ms;
+    }
+}

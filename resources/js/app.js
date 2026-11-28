@@ -1,4 +1,5 @@
 import './bootstrap';
+import { getStoredUser } from './api/client';
 import {
     Activity,
     ArrowDownRight,
@@ -97,6 +98,13 @@ createIcons({
 
 const page = document.body.dataset.page;
 
+if (document.querySelector('[data-dashboard-app]')) {
+    const isSystemAdmin = getStoredUser()?.role === 'system_admin';
+    document.querySelectorAll('[data-system-admin-only], [data-system-admin-group]').forEach((element) => {
+        element.hidden = !isSystemAdmin;
+    });
+}
+
 if (page === 'home') {
     import('./pages/home').then(({ initHome }) => initHome());
 }
@@ -113,8 +121,24 @@ if (page === 'admin-dashboard') {
     import('./pages/admin-dashboard').then(({ initAdminDashboard }) => initAdminDashboard());
 }
 
-if (page === 'admin-management') {
-    import('./pages/admin-management').then(({ initAdminManagement }) => initAdminManagement());
+if (page === 'admin-governorates') {
+    import('./pages/admin/governorates').then(({ initGovernorates }) => initGovernorates());
+}
+
+if (page === 'admin-categories') {
+    import('./pages/admin/categories').then(({ initCategories }) => initCategories());
+}
+
+if (page === 'admin-platform-settings') {
+    import('./pages/admin/platform-settings').then(({ initPlatformSettings }) => initPlatformSettings());
+}
+
+if (page === 'admin-destinations') {
+    import('./pages/admin/destinations').then(({ initDestinations }) => initDestinations());
+}
+
+if (page === 'admin-users') {
+    import('./pages/admin/users').then(({ initUsers }) => initUsers());
 }
 
 if (page === 'workspace') {
