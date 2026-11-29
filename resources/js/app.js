@@ -99,9 +99,14 @@ createIcons({
 const page = document.body.dataset.page;
 
 if (document.querySelector('[data-dashboard-app]')) {
-    const isSystemAdmin = getStoredUser()?.role === 'system_admin';
+    const role = getStoredUser()?.role;
+    const isSystemAdmin = role === 'system_admin';
+    const canManageContent = ['system_admin', 'content_admin'].includes(role);
     document.querySelectorAll('[data-system-admin-only], [data-system-admin-group]').forEach((element) => {
         element.hidden = !isSystemAdmin;
+    });
+    document.querySelectorAll('[data-content-admin-only]').forEach((element) => {
+        element.hidden = !canManageContent;
     });
 }
 
@@ -137,8 +142,40 @@ if (page === 'admin-destinations') {
     import('./pages/admin/destinations').then(({ initDestinations }) => initDestinations());
 }
 
+if (page === 'admin-events') {
+    import('./pages/admin/events').then(({ initEvents }) => initEvents());
+}
+
+if (page === 'admin-experiences') {
+    import('./pages/admin/experiences').then(({ initExperiences }) => initExperiences());
+}
+
+if (page === 'admin-activities') {
+    import('./pages/admin/activities').then(({ initActivities }) => initActivities());
+}
+
+if (page === 'admin-trips') {
+    import('./pages/admin/trips').then(({ initTrips }) => initTrips());
+}
+
+if (page === 'admin-itinerary-items') {
+    import('./pages/admin/itinerary-items').then(({ initItineraryItems }) => initItineraryItems());
+}
+
+if (page === 'admin-payments') {
+    import('./pages/admin/payments').then(({ initPayments }) => initPayments());
+}
+
 if (page === 'admin-users') {
     import('./pages/admin/users').then(({ initUsers }) => initUsers());
+}
+
+if (page === 'admin-providers') {
+    import('./pages/admin/providers').then(({ initProviders }) => initProviders());
+}
+
+if (page === 'admin-services') {
+    import('./pages/admin/services').then(({ initServices }) => initServices());
 }
 
 if (page === 'workspace') {
